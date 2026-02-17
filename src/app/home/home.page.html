@@ -1,20 +1,85 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="success">
     <ion-title>
-      Blank
+      <ion-icon name="cart" slot="start"></ion-icon>
+      Inventaris Toko Kelontong
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- CARD FORM INPUT -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title color="success">
+        <ion-icon name="pricetag"></ion-icon>
+        Tambah Barang Baru
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Input Nama Barang -->
+      <ion-input
+        label="Nama Barang"
+        labelPlacement="floating"
+        fill="outline"
+        type="text"
+        [(ngModel)]="namaBarangBaru"
+        placeholder="Contoh: Susu UHT 1L">
+      </ion-input>
+
+      <br>
+
+      <!-- Input Harga -->
+      <ion-input
+        label="Harga (Rp)"
+        labelPlacement="floating"
+        fill="outline"
+        type="number"
+        [(ngModel)]="hargaBarangBaru"
+        placeholder="Contoh: 15000">
+      </ion-input>
+
+      <br>
+
+      <!-- Tombol Simpan -->
+      <ion-button
+        expand="block"
+        color="success"
+        (click)="simpanBarang()">
+        <ion-icon name="cart" slot="start"></ion-icon>
+        Simpan Barang
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- CARD DAFTAR BARANG -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        Daftar Barang ({{ listBarang.length }} item)
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- List Barang -->
+      <ion-list *ngIf="listBarang.length > 0">
+        <ion-item *ngFor="let barang of listBarang; let i = index">
+          <ion-label>
+            <h2><strong>{{ barang.nama_barang }}</strong></h2>
+            <p style="font-size: 16px; color: green;">
+              {{ formatRupiah(barang.harga) }}
+            </p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <!-- Pesan jika belum ada barang -->
+      <div *ngIf="listBarang.length === 0" style="text-align: center; padding: 20px;">
+        <p style="color: gray;">Belum ada barang. Silakan tambah barang baru!</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
